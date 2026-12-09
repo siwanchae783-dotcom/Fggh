@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>두 사람의 타로 궁합</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>두 사람의 타로 궁합</h1>
+    <noscript><p class="sub">화면이 멈춰 있으면 카카오톡·파일 앱 미리보기가 아니라 Chrome 또는 Safari로 열어 주세요.</p></noscript>
+
+    <!-- 1. 이름 입력 -->
+    <section id="screen-name" class="screen on">
+      <p class="sub">78장의 카드 중 세 장을 직접 뒤집어 보세요.</p>
+      <div class="pair">
+        <div>
+          <label for="name-a">나의 이름</label>
+          <input id="name-a" maxlength="12" autocomplete="off" placeholder="예: 민지">
+        </div>
+        <div class="heart" aria-hidden="true">♥</div>
+        <div>
+          <label for="name-b">상대의 이름</label>
+          <input id="name-b" maxlength="12" autocomplete="off" placeholder="예: 준호">
+        </div>
+      </div>
+      <div class="err" id="error" role="alert"></div>
+      <div class="center"><button class="btn" data-action="start">카드 뽑기</button></div>
+      <p class="hint">입력한 이름은 저장되지 않아요. 재미로만 즐겨 주세요.</p>
+    </section>
+
+    <!-- 2. 카드 뽑기 + 결과 -->
+    <section id="screen-draw" class="screen">
+      <p class="sub" id="guide"></p>
+      <div class="row" id="card-row"></div>
+      <div id="result" hidden></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- 순서 중요: 데이터 → 공유 → 화면 흐름 -->
+  <script src="js/cards.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
